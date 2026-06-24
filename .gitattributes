@@ -1,0 +1,9 @@
+# Normalize line endings: store text as LF in the repo, check out native on Windows.
+* text=auto
+
+# Treat model weights and notebooks-with-binary-ish content as binary.
+*.pt binary
+*.pkl binary
+
+# Keep shell-oriented scripts LF even on Windows checkout.
+*.sh text eol=lf

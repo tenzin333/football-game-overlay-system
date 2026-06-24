@@ -1,0 +1,65 @@
+# Central configuration for the football overlay system.
+# Everything that used to be hardcoded lives here. Change `video`/`model` to switch
+# what every script (main.py, tracks_to_json.py, detect_to_json.py, yolo_inference.py,
+# server.py) operates on — artifact filenames are derived per-video automatically, so
+# different clips never clobber each other's caches/outputs.
+#
+# Override any of this per-run from the CLI, e.g.:
+#   venv\Scripts\python tracks_to_json.py --video other_match.mp4
+#   venv\Scripts\python main.py --config my_config.yaml --model models/last.pt
+
+# --- active selection -------------------------------------------------------------
+# `video` may be a bare filename (resolved inside paths.input_dir) or any path.
+# `model` may be a bare filename (resolved inside paths.models_dir) or any path.
+video: 08fd33_4.mp4
+model: models/best.pt
+
+# --- where things live ------------------------------------------------------------
+paths:
+  input_dir: input_videos
+  output_dir: output_videos
+  stub_dir: stubs
+  static_dir: static
+  models_dir: models
+
+# --- tracking / detection (trackers/tracker.py, main.py, tracks_to_json.py) --------
+detection:
+  conf: 0.1          # YOLO confidence threshold for the tracker
+  batch_size: 20     # frames per model.predict call
+
+# --- jersey-number OCR (jersey_ocr.py) --------------------------------------------
+ocr:
+  enabled: true
+  frame_step: 2      # OCR every Nth frame (throughput vs. coverage)
+  min_conf: 0.45     # discard OCR results below this confidence
+  min_votes: 2       # a track needs >= this many votes before any number is trusted
+  max_votes: 25      # stop collecting for a track once it reaches this many votes
+  crop_top: 0.15     # jersey region: fraction of bbox height skipped at the top
+  crop_bottom: 0.55  # ...and where it ends (~0.15-0.55 covers the torso)
+  crop_width: 0.6    # central fraction of bbox width to keep
+  target_h: 128      # upscale crops to this height for legibility
+
+# --- annotation drawing (burned video via main.py) --------------------------------
+# Colors are RGB here; cv2 drawing converts to BGR internally.
+annotation:
+  player_color: [255, 45, 85]
+  referee_color: [255, 214, 10]
+
+# --- output video encoding (utils/video_utils.save_video) -------------------------
+output:
+  fps: null          # null => use the source video's fps
+  fourcc: mp4v       # OpenCV VideoWriter fourcc (mp4v matches the .mp4 container)
+
+# --- legacy raw-detection overlay (detect_to_json.py) -----------------------------
+legacy_detect:
+  model: yolo26m.pt  # generic COCO model, no tracking/identity
+  conf: 0.25
+
+# --- standalone annotated-video export (yolo_inference.py) ------------------------
+inference:
+  conf: 0.25
+
+# --- web server (server.py) -------------------------------------------------------
+server:
+  host: 127.0.0.1
+  port: 8000

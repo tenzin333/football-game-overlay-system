@@ -1,0 +1,7 @@
+ultralytics
+fastapi
+uvicorn[standard]
+supervision
+easyocr
+pyyaml
+python-multipart

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(venv/Scripts/python yolo_inference.py)",
+      "Bash(ffprobe -v error -show_entries stream=codec_name -of default=noprint_wrappers=1:nokey=1 \"video/08fd33_4_pred.mp4\")",
+      "Bash(ffprobe -v error -show_entries stream=codec_name,width,height -of default=noprint_wrappers=1 \"runs/detect/predict-2/08fd33_4_pred.mp4\")",
+      "PowerShell(venv\\\\Scripts\\\\python tracks_to_json.py)",
+      "PowerShell(venv\\\\Scripts\\\\python -c \"import server; print\\('server import OK; routes:', [getattr\\(r,'path',None\\) for r in server.app.routes if getattr\\(r,'path',None\\)]\\)\")",
+      "PowerShell($c = Get-NetTCPConnection -LocalPort 8000 -State Listen -ErrorAction SilentlyContinue; if \\($c\\) { \"Listening on 8000 \\(PID $\\($c.OwningProcess\\)\\)\" } else { \"Nothing listening on port 8000\" })",
+      "PowerShell(node --check static/app.js)",
+      "PowerShell(if \\($?\\) { \"syntax OK\" })"
+    ]
+  }
+}

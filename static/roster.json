@@ -1,0 +1,5 @@
+{
+  "_comment": "Map jersey number (string) -> player display name. Edit to match the teams in the clip. Numbers not listed here fall back to '#<number>', and players whose number can't be read fall back to 'PLAYER <id>'.",
+  "9": "Stafford",
+  "12": "Akers"
+}

@@ -1,0 +1,46 @@
+# ─── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ─── Virtual environment ────────────────────────────────────────────────────
+# Recreate from requirements.txt (python -m venv venv); a committed venv is huge
+# and not portable across machines/OS.
+venv/
+.venv/
+env/
+
+# ─── Large media (inputs/outputs are data, not source) ──────────────────────
+input_videos/
+output_videos/
+
+# ─── Generated caches & overlay data (rebuilt by the pipeline) ──────────────
+stubs/
+static/tracks_*.json
+static/boxes_*.json
+static/boxes.json
+
+# ─── Models ─────────────────────────────────────────────────────────────────
+# Keep the small custom-trained weights (models/best.pt, models/last.pt) so the
+# app runs on clone, but ignore the large generic COCO checkpoints.
+yolo26m.pt
+yolo26n.pt
+
+# ─── Training artifacts (downloaded dataset + run outputs) ──────────────────
+runs/
+training/runs/
+training/yolo26m.pt
+training/yolo26n.pt
+# Roboflow dataset images are large and re-downloadable from the notebook;
+# keep only data.yaml so the class order stays documented in-repo.
+# (Ignore the dir *contents*, not the dir itself, so the data.yaml negation works.)
+training/football-players-detection-*/*
+!training/football-players-detection-*/data.yaml
+
+# ─── Editor / OS / local tooling ────────────────────────────────────────────
+.claude/settings.local.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

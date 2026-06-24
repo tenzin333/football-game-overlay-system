@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Football Overlay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <span class="brand-title">Football Overlay</span>
+        <span class="brand-sub">Broadcast player tracking</span>
+      </div>
+    </div>
+    <div class="clip-badge" id="clipBadge" title="Active clip">
+      <span class="clip-dot" id="clipDot"></span>
+      <span id="clipText">Connecting…</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage-wrap">
+      <!-- Raw video + canvas; app.js fills in the video source and tracks data from
+           /api/manifest, so nothing about the clip is hardcoded here. -->
+      <div id="stage">
+        <video id="video" controls playsinline></video>
+        <canvas id="overlay"></canvas>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="card">
+        <h2 class="card-title">Video input</h2>
+        <label class="file-field" id="fileField">
+          <input type="file" id="fileInput" accept="video/*" />
+          <span class="file-name" id="fileName">Choose a video…</span>
+          <span class="file-browse">Browse</span>
+        </label>
+        <button type="button" id="btnUpload" class="primary-btn" disabled>Upload &amp; process</button>
+        <div class="job" id="job" hidden>
+          <span class="spinner" id="jobSpinner"></span>
+          <div class="job-body">
+            <span class="job-stage" id="jobStage">Working…</span>
+            <span class="job-eta" id="jobEta"></span>
+          </div>
+        </div>
+        <p class="hint">Processing runs tracking + OCR on the server and can take a few minutes.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">View mode</h2>
+        <div class="seg" role="group" aria-label="View mode">
+          <button type="button" id="btnAll" class="seg-btn is-active">All objects</button>
+          <button type="button" id="btnSolo" class="seg-btn">Isolate</button>
+        </div>
+        <div class="cycle" id="cycleRow" hidden>
+          <button type="button" id="btnPrev" class="ghost-btn" aria-label="Previous player">‹</button>
+          <span class="solo-label" id="soloLabel">—</span>
+          <button type="button" id="btnNext" class="ghost-btn" aria-label="Next player">›</button>
+        </div>
+        <p class="status" id="status">Loading overlay…</p>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Legend</h2>
+        <ul class="legend">
+          <li><span class="dot dot-player"></span>Player</li>
+          <li><span class="dot dot-referee"></span>Referee</li>
+          <li><span class="dot dot-ball"></span>Ball</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Shortcuts</h2>
+        <ul class="keys">
+          <li><kbd>Q</kbd><span>Cycle &amp; isolate a player</span></li>
+          <li><kbd>D</kbd><span>Show all objects</span></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
